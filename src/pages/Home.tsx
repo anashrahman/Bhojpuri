@@ -28,7 +28,7 @@ const liveCreators = [
   },
   {
     name: "Vikas Live",
-    category: "Talk / Chat",
+    category: "Comedy",
     viewers: "724",
     image:
       "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80",
@@ -36,13 +36,34 @@ const liveCreators = [
 ];
 
 const categories = [
-  { name: "Dance", icon: "💃" },
-  { name: "Singing", icon: "🎤" },
-  { name: "Comedy", icon: "😂" },
-  { name: "Bhojpuri Music", icon: "🎵" },
-  { name: "Entertainment", icon: "🎭" },
-  { name: "Talk / Chat", icon: "🗣️" },
-  { name: "Trending", icon: "🔥" },
+  {
+    name: "Dance",
+    icon: "💃",
+  },
+  {
+    name: "Singing",
+    icon: "🎤",
+  },
+  {
+    name: "Comedy",
+    icon: "😂",
+  },
+  {
+    name: "Bhojpuri Music",
+    icon: "🎵",
+  },
+  {
+    name: "Entertainment",
+    icon: "🎭",
+  },
+  {
+    name: "Trending",
+    icon: "🔥",
+  },
+  {
+    name: "Book for Event",
+    icon: "📅",
+  },
 ];
 
 const creators = [
@@ -72,15 +93,21 @@ const creators = [
   },
 ];
 
-
-
 function Home() {
+  const handleCategoryClick = (categoryName: string) => {
+    if (categoryName === "Book for Event") {
+      window.location.href = "/book-for-event";
+    }
+  };
+
   return (
     <div className="app">
       <Header />
 
       <main>
-        {/* Hero */}
+        {/* =========================
+            HERO
+        ========================== */}
         <section className="hero">
           <div className="hero-content">
             <div className="live-pill">
@@ -97,16 +124,27 @@ function Home() {
             </h1>
 
             <p>
-              Discover Bhojpuri live entertainment, connect with your
-              favourite creators and support them directly.
+              Discover live entertainment, connect with your
+              favourite creators and experience amazing
+              performances from across the community.
             </p>
 
             <div className="hero-buttons">
-              <button className="primary-button">
+              <button
+                className="primary-button"
+                onClick={() => {
+                  window.location.href = "/live";
+                }}
+              >
                 Explore Live
               </button>
 
-              <button className="secondary-button">
+              <button
+                className="secondary-button"
+                onClick={() => {
+                  window.location.href = "/creators";
+                }}
+              >
                 Become a Creator
               </button>
             </div>
@@ -138,7 +176,9 @@ function Home() {
           </div>
         </section>
 
-        {/* Live Now */}
+        {/* =========================
+            LIVE NOW
+        ========================== */}
         <section className="section">
           <div className="section-heading">
             <div>
@@ -147,10 +187,17 @@ function Home() {
                 Live Now
               </div>
 
-              <p>Creators who are live right now</p>
+              <p>
+                Creators who are live right now
+              </p>
             </div>
 
-            <button className="see-all">
+            <button
+              className="see-all"
+              onClick={() => {
+                window.location.href = "/live";
+              }}
+            >
               See all →
             </button>
           </div>
@@ -168,7 +215,9 @@ function Home() {
           </div>
         </section>
 
-        {/* Categories */}
+        {/* =========================
+            CATEGORIES
+        ========================== */}
         <section className="section">
           <div className="section-heading">
             <div>
@@ -177,75 +226,139 @@ function Home() {
                 Categories
               </div>
 
-              <p>Explore different live entertainment categories</p>
+              <p>
+                Explore entertainment and discover creators
+              </p>
             </div>
           </div>
 
           <div className="category-grid">
             {categories.map((category) => (
-              <CategoryCard
+              <div
                 key={category.name}
-                name={category.name}
-                icon={category.icon}
+                onClick={() =>
+                  handleCategoryClick(category.name)
+                }
+                style={{
+                  cursor:
+                    category.name === "Book for Event"
+                      ? "pointer"
+                      : "default",
+                }}
+              >
+                <CategoryCard
+                  name={category.name}
+                  icon={category.icon}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* =========================
+            POPULAR CREATORS
+        ========================== */}
+        <section className="section">
+          <div className="section-heading">
+            <div>
+              <div className="heading-title">
+                🔥 Popular Creators
+              </div>
+
+              <p>
+                Creators people are watching
+              </p>
+            </div>
+
+            <button
+              className="see-all"
+              onClick={() => {
+                window.location.href = "/creators";
+              }}
+            >
+              See all →
+            </button>
+          </div>
+
+          <div className="creator-grid">
+            {creators.map((creator) => (
+              <CreatorCard
+                key={creator.name}
+                name={creator.name}
+                followers={creator.followers}
+                image={creator.image}
               />
             ))}
           </div>
         </section>
-        {/* Popular Creators */}
-<section className="section">
-  <div className="section-heading">
-    <div>
-      <div className="heading-title">
-        🔥 Popular Creators
-      </div>
 
-      <p>Creators people are watching</p>
-    </div>
+        {/* =========================
+            BOOK FOR EVENT BANNER
+        ========================== */}
+        <section className="support-banner">
+          <div>
+            <span className="support-icon">
+              📅
+            </span>
 
-    <button className="see-all">
-      See all →
-    </button>
-  </div>
+            <div>
+              <h2>
+                Book a Creator for Your Event
+              </h2>
 
-  <div className="creator-grid">
-    {creators.map((creator) => (
-      <CreatorCard
-        key={creator.name}
-        name={creator.name}
-        followers={creator.followers}
-        image={creator.image}
-      />
-    ))}
-  </div>
-</section>
-{/* Support Banner */}
-<section className="support-banner">
-  <div>
-    <span className="support-icon">🎁</span>
+              <p>
+                Find the right creator for weddings,
+                concerts, celebrations and special events.
+              </p>
+            </div>
+          </div>
 
-    <div>
-      <h2>Support Your Favourite Creators</h2>
+          <button
+            className="primary-button"
+            onClick={() => {
+              window.location.href =
+                "/book-for-event";
+            }}
+          >
+            Book for Event
+          </button>
+        </section>
 
-      <p>
-        Enjoy the live. Show your love. Support creators directly.
-      </p>
-    </div>
-  </div>
+        {/* =========================
+            CREATOR SUPPORT
+        ========================== */}
+        <section className="support-banner">
+          <div>
+            <span className="support-icon">
+              🎁
+            </span>
 
-  <button className="primary-button">
-    Explore Live
-  </button>
-</section>
+            <div>
+              <h2>
+                Support Your Favourite Creators
+              </h2>
+
+              <p>
+                Enjoy the live. Show your love.
+                Support creators directly.
+              </p>
+            </div>
+          </div>
+
+          <button
+            className="primary-button"
+            onClick={() => {
+              window.location.href = "/live";
+            }}
+          >
+            Explore Live
+          </button>
+        </section>
       </main>
 
-      
       <Footer />
     </div>
   );
 }
 
-
-
-
 export default Home;
-

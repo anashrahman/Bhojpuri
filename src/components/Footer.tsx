@@ -1,3 +1,5 @@
+import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
+import logo from "../assets/logo.jpeg";
 function Footer() {
   return (
     <footer className="footer">
@@ -6,10 +8,10 @@ function Footer() {
         {/* Brand */}
         <div className="footer-brand">
           <div className="logo">
-            <div className="logo-icon">▶</div>
+           <img src={logo} alt="Bhojpuri Live Logo" width={30} height={30} />
 
             <span>
-              Bhojpuri<span>Live</span>
+              Dhamal<span> Event</span>
             </span>
           </div>
 
@@ -68,7 +70,7 @@ function Footer() {
       <div className="footer-bottom">
 
         <p>
-          © 2026 BhojpuriLive. All rights reserved.
+          © 2026 Dhamal Event. All rights reserved.
         </p>
 
         <div className="social-links">
@@ -80,7 +82,7 @@ function Footer() {
             aria-label="Facebook"
             title="Facebook"
           >
-            FB
+            <FaFacebook size={20} />
           </a>
 
           <a
@@ -90,7 +92,7 @@ function Footer() {
             aria-label="Instagram"
             title="Instagram"
           >
-            IG
+            <FaInstagram size={20} />
           </a>
 
           <a
@@ -100,7 +102,7 @@ function Footer() {
             aria-label="YouTube"
             title="YouTube"
           >
-            YT
+            <FaYoutube size={20} />
           </a>
 
         </div>

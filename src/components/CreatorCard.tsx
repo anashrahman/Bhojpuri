@@ -19,9 +19,15 @@ function CreatorCard({
 
       <p>{followers} followers</p>
 
-      <button className="follow-button">
-        Follow
-      </button>
+      <div className="creator-card-actions">
+        <button className="follow-button">
+          Follow
+        </button>
+
+        <button className="booking-button">
+          Book for Event
+        </button>
+      </div>
     </article>
   );
 }

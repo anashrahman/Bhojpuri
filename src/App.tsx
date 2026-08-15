@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
+import BookForEvent from "./pages/BookForEvent";
 
 function App() {
   return (
@@ -20,6 +21,11 @@ function App() {
         <Route
           path="/creators"
           element={<div>Creators Page Coming Soon</div>}
+        />
+
+        <Route
+          path="/book-for-event"
+          element={<BookForEvent />}
         />
 
         <Route
