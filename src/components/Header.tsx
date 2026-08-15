@@ -1,324 +1,149 @@
-import Header from "../components/Header";
-import LiveCard from "../components/LiveCard";
-import CategoryCard from "../components/CategoryCard";
-import CreatorCard from "../components/CreatorCard";
-import Footer from "../components/Footer";
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import {
+  Bell,
+  Languages,
+  Menu,
+  Search,
+  User,
+  X,
+  CalendarDays,
+} from "lucide-react";
+import logo from "../assets/logo.jpeg";
 
-const liveCreators = [
-  {
-    name: "Anjali Dance",
-    category: "Dance",
-    viewers: "2.4K",
-    image:
-      "https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    name: "Ravi Music",
-    category: "Bhojpuri Music",
-    viewers: "1.8K",
-    image:
-      "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    name: "Riya Entertainment",
-    category: "Entertainment",
-    viewers: "956",
-    image:
-      "https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    name: "Vikas Live",
-    category: "Comedy",
-    viewers: "724",
-    image:
-      "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80",
-  },
-];
+function Header() {
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const location = useLocation();
+  const navigate = useNavigate();
 
-const categories = [
-  {
-    name: "Dance",
-    icon: "💃",
-  },
-  {
-    name: "Singing",
-    icon: "🎤",
-  },
-  {
-    name: "Comedy",
-    icon: "😂",
-  },
-  {
-    name: "Bhojpuri Music",
-    icon: "🎵",
-  },
-  {
-    name: "Entertainment",
-    icon: "🎭",
-  },
-  {
-    name: "Trending",
-    icon: "🔥",
-  },
-  {
-    name: "Book for Event",
-    icon: "📅",
-  },
-];
-
-const creators = [
-  {
-    name: "Anjali Dance",
-    followers: "128K",
-    image:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
-  },
-  {
-    name: "Ravi Music",
-    followers: "96K",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
-  },
-  {
-    name: "Riya Live",
-    followers: "85K",
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
-  },
-  {
-    name: "Vikas Live",
-    followers: "72K",
-    image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80",
-  },
-];
-
-function Home() {
-  const handleCategoryClick = (categoryName: string) => {
-    if (categoryName === "Book for Event") {
-      window.location.href = "/book-for-event";
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/book-for-event?search=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 
+  const navLinks = [
+    { name: "Home", path: "/" },
+    { name: "Live", path: "/live" },
+    { name: "Explore", path: "/explore" },
+    { name: "Creators", path: "/creators" },
+    { name: "Book for Event", path: "/book-for-event" },
+  ];
+
   return (
-    <div className="app">
-      <Header />
+    <>
+      <header className="header">
+        <div className="header-left">
+          <button
+            type="button"
+            className="mobile-menu-button"
+            onClick={() => setMobileMenu(!mobileMenu)}
+            aria-label="Toggle menu"
+          >
+            {mobileMenu ? <X size={22} /> : <Menu size={22} />}
+          </button>
 
-      <main>
-        {/* =========================
-            HERO
-        ========================== */}
-        <section className="hero">
-          <div className="hero-content">
-            <div className="live-pill">
-              <span className="pulse" />
-              LIVE ENTERTAINMENT
-            </div>
+          <Link to="/" className="logo">
+            <img
+              src={logo}
+              alt="Bhojpuri Live Logo"
+              style={{ width: "32px", height: "32px", borderRadius: "8px", objectFit: "cover" }}
+            />
+            <span>
+              Bhojpuri<span>Live</span>
+            </span>
+          </Link>
+        </div>
 
-            <h1>
-              Watch.
-              <br />
-              Connect.
-              <br />
-              <strong>Support Creators.</strong>
-            </h1>
-
-            <p>
-              Discover live entertainment, connect with your
-              favourite creators and experience amazing
-              performances from across the community.
-            </p>
-
-            <div className="hero-buttons">
-              <button
-                className="primary-button"
-                onClick={() => {
-                  window.location.href = "/live";
-                }}
-              >
-                Explore Live
-              </button>
-
-              <button
-                className="secondary-button"
-                onClick={() => {
-                  window.location.href = "/creators";
-                }}
-              >
-                Become a Creator
-              </button>
-            </div>
-          </div>
-
-          <div className="hero-live-card">
-            <div className="hero-image">
-              <img
-                src={liveCreators[0].image}
-                alt={liveCreators[0].name}
-              />
-
-              <div className="hero-live-badge">
-                <span className="pulse" />
-                LIVE
-              </div>
-
-              <div className="hero-viewers">
-                👥 2.4K watching
-              </div>
-            </div>
-
-            <div className="hero-card-info">
-              <div>
-                <h3>{liveCreators[0].name}</h3>
-                <p>{liveCreators[0].category}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =========================
-            LIVE NOW
-        ========================== */}
-        <section className="section">
-          <div className="section-heading">
-            <div>
-              <div className="heading-title">
-                <span className="red-dot" />
-                Live Now
-              </div>
-
-              <p>Creators who are live right now</p>
-            </div>
-
-            <button
-              className="see-all"
-              onClick={() => {
-                window.location.href = "/live";
-              }}
+        <nav className="desktop-nav">
+          {navLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              className={location.pathname === link.path ? "active" : ""}
             >
-              See all →
-            </button>
-          </div>
+              {link.name}
+            </Link>
+          ))}
+        </nav>
 
-          <div className="live-grid">
-            {liveCreators.map((creator) => (
-              <LiveCard
-                key={creator.name}
-                name={creator.name}
-                category={creator.category}
-                viewers={creator.viewers}
-                image={creator.image}
-              />
-            ))}
-          </div>
-        </section>
+        <form onSubmit={handleSearch} className="search-box">
+          <Search size={18} />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search creators, live, events..."
+            aria-label="Search"
+          />
+        </form>
 
-        {/* =========================
-            CATEGORIES
-        ========================== */}
-        <section className="section">
-          <div className="section-heading">
-            <div>
-              <div className="heading-title">
-                <span className="red-dot" />
-                Categories
-              </div>
-
-              <p>
-                Explore entertainment and discover creators
-              </p>
-            </div>
-          </div>
-
-          <div className="category-grid">
-            {categories.map((category) => (
-              <div
-                key={category.name}
-                onClick={() =>
-                  handleCategoryClick(category.name)
-                }
-                style={{
-                  cursor:
-                    category.name === "Book for Event"
-                      ? "pointer"
-                      : "default",
-                }}
-              >
-                <CategoryCard
-                  name={category.name}
-                  icon={category.icon}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* =========================
-            POPULAR CREATORS
-        ========================== */}
-        <section className="section">
-          <div className="section-heading">
-            <div>
-              <div className="heading-title">
-                🔥 Popular Creators
-              </div>
-
-              <p>Creators people are watching</p>
-            </div>
-
-            <button
-              className="see-all"
-              onClick={() => {
-                window.location.href = "/creators";
-              }}
-            >
-              See all →
-            </button>
-          </div>
-
-          <div className="creator-grid">
-            {creators.map((creator) => (
-              <CreatorCard
-                key={creator.name}
-                name={creator.name}
-                followers={creator.followers}
-                image={creator.image}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* =========================
-            SUPPORT CREATORS
-        ========================== */}
-        <section className="support-banner">
-          <div>
-            <span className="support-icon">🎁</span>
-
-            <div>
-              <h2>Support Your Favourite Creators</h2>
-
-              <p>
-                Enjoy the live. Show your love.
-                Support creators directly.
-              </p>
-            </div>
-          </div>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Book for Event"
+            title="Book for Event"
+            onClick={() => navigate("/book-for-event")}
+          >
+            <CalendarDays size={18} />
+          </button>
 
           <button
-            className="primary-button"
-            onClick={() => {
-              window.location.href = "/live";
-            }}
+            type="button"
+            className="icon-button"
+            aria-label="Change language"
+            title="Language"
           >
-            Explore Live
+            <Languages size={19} />
           </button>
-        </section>
-      </main>
 
-      <Footer />
-    </div>
+          <button
+            type="button"
+            className="icon-button notification"
+            aria-label="Notifications"
+            title="Notifications"
+          >
+            <Bell size={19} />
+            <span />
+          </button>
+
+          <Link
+            to="/login"
+            className="profile-button"
+            aria-label="Profile or Login"
+            title="Login / Profile"
+          >
+            <User size={18} />
+          </Link>
+        </div>
+      </header>
+
+      {mobileMenu && (
+        <div className="mobile-menu">
+          {navLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              onClick={() => setMobileMenu(false)}
+              className={location.pathname === link.path ? "active" : ""}
+            >
+              {link.name}
+            </Link>
+          ))}
+          <Link
+            to="/login"
+            onClick={() => setMobileMenu(false)}
+            style={{ marginTop: "10px", color: "#ff2d87" }}
+          >
+            Login / Register
+          </Link>
+        </div>
+      )}
+    </>
   );
 }
 
-export default Home;
+export default Header;
