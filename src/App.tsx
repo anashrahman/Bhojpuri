@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes, Link } from "react-router-dom";
 import Home from "./pages/Home";
 import BookForEvent from "./pages/BookForEvent";
+import BecomeCreator from "./pages/BecomeCreator";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Header from "./components/Header";
@@ -65,17 +66,9 @@ function App() {
             />
           }
         />
-        <Route
-          path="/creators"
-          element={
-            <PlaceholderPage
-              title="🌟 Creators Hub"
-              description="Connect with trending Bhojpuri creators, dancers, singers, and entertainers."
-              actionText="Browse Creators"
-              actionLink="/book-for-event"
-            />
-          }
-        />
+        <Route path="/creators" element={<BecomeCreator />} />
+        <Route path="/become-a-creator" element={<BecomeCreator />} />
+        <Route path="/creator/register" element={<BecomeCreator />} />
         <Route path="/book-for-event" element={<BookForEvent />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 import logo from "../assets/logo.jpeg";
+
 function Footer() {
   return (
     <footer className="footer">
@@ -7,13 +9,13 @@ function Footer() {
 
         {/* Brand */}
         <div className="footer-brand">
-          <div className="logo">
-           <img src={logo} alt="Bhojpuri Live Logo" width={30} height={30} />
+          <Link to="/" className="logo">
+           <img src={logo} alt="Bhojpuri Live Logo" width={30} height={30} style={{ borderRadius: "6px" }} />
 
             <span>
-              Dhamal<span> Event</span>
+              Bhojpuri<span>Live</span>
             </span>
-          </div>
+          </Link>
 
           <p>
             Live entertainment, creators and community —
@@ -25,43 +27,44 @@ function Footer() {
         <div className="footer-column">
           <h3>Platform</h3>
 
-          <a href="/live">Live</a>
-          <a href="/explore">Explore</a>
-          <a href="/creators">Creators</a>
+          <Link to="/live">Live</Link>
+          <Link to="/explore">Explore</Link>
+          <Link to="/creators">Creators Hub</Link>
+          <Link to="/book-for-event">Book for Event</Link>
         </div>
 
         {/* Creators */}
         <div className="footer-column">
           <h3>For Creators</h3>
 
-          <a href="/creator/register">
+          <Link to="/become-a-creator">
             Become a Creator
-          </a>
+          </Link>
 
-          <a href="/creator/dashboard">
-            Creator Dashboard
-          </a>
+          <Link to="/creator/register">
+            Creator Registration
+          </Link>
 
-          <a href="/creator/help">
-            Creator Help
-          </a>
+          <Link to="/creators">
+            Creator Showcase
+          </Link>
         </div>
 
         {/* Support */}
         <div className="footer-column">
           <h3>Support</h3>
 
-          <a href="/help">
-            Help Center
-          </a>
+          <Link to="/book-for-event">
+            Event Booking Help
+          </Link>
 
-          <a href="/terms">
-            Terms
-          </a>
+          <Link to="/login">
+            Login
+          </Link>
 
-          <a href="/privacy">
-            Privacy
-          </a>
+          <Link to="/register">
+            Register
+          </Link>
         </div>
 
       </div>

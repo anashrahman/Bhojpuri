@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import LiveCard from "../components/LiveCard";
 import CategoryCard from "../components/CategoryCard";
 import CreatorCard from "../components/CreatorCard";
+import BecomeCreatorModal from "../components/BecomeCreatorModal";
 import Footer from "../components/Footer";
 
 const liveCreators = [
@@ -119,6 +121,7 @@ const creators = [
 
 function Home() {
   const navigate = useNavigate();
+  const [isCreatorModalOpen, setIsCreatorModalOpen] = useState(false);
 
   const handleCategoryClick = (categoryName: string) => {
     if (categoryName === "Book for Event") {
@@ -169,7 +172,7 @@ function Home() {
               <button
                 type="button"
                 className="secondary-button"
-                onClick={() => navigate("/creators")}
+                onClick={() => setIsCreatorModalOpen(true)}
               >
                 Become a Creator
               </button>
@@ -370,6 +373,11 @@ function Home() {
           </button>
         </section>
       </main>
+
+      <BecomeCreatorModal
+        isOpen={isCreatorModalOpen}
+        onClose={() => setIsCreatorModalOpen(false)}
+      />
 
       <Footer />
     </div>

@@ -2431,4 +2431,340 @@ a {
   .faq-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* =========================================================
+   BECOME A CREATOR ONBOARDING & APPLICATION STYLES
+========================================================= */
+
+.creator-onboarding-page {
+  padding-bottom: 90px;
+}
+
+.creator-hero-banner {
+  width: min(1300px, 92%);
+  margin: 35px auto 0;
+  padding: 55px 45px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(239, 33, 143, 0.22), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.25), transparent 50%),
+    linear-gradient(135deg, #131122, #0a0a10);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.creator-hero-content {
+  max-width: 800px;
+}
+
+.creator-hero-content h1 {
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.15;
+  margin: 0 0 18px;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.creator-hero-content h1 strong {
+  background: linear-gradient(90deg, #ff3399, #c084fc, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.creator-hero-content p {
+  color: #a4a4b8;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 30px;
+}
+
+.creator-perks-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.perk-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perk-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(239, 33, 143, 0.12);
+  border: 1px solid rgba(239, 33, 143, 0.3);
+  display: grid;
+  place-items: center;
+  color: #ff3399;
+  flex-shrink: 0;
+}
+
+.perk-item strong {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+}
+
+.perk-item span {
+  font-size: 12px;
+  color: #8c8c9e;
+}
+
+.creator-form-section {
+  width: min(1000px, 92%);
+  margin: 45px auto 0;
+}
+
+.creator-form-card {
+  background: #12121e;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 26px;
+  padding: 40px 45px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.form-wizard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.form-wizard-header h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.form-wizard-header p {
+  margin: 0;
+  color: #8c8c9e;
+  font-size: 14px;
+}
+
+.wizard-step-bubbles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.step-bubble span {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1d1d2c;
+  color: #8c8c9e;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  border: 1px solid #2e2e42;
+  transition: 0.25s;
+}
+
+.step-bubble label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #77778b;
+}
+
+.step-bubble.active span {
+  background: linear-gradient(135deg, #ef218f, #9b32ff);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(239, 33, 143, 0.4);
+}
+
+.step-bubble.active label {
+  color: #fff;
+}
+
+.step-line {
+  width: 30px;
+  height: 2px;
+  background: #252538;
+  margin-bottom: 16px;
+}
+
+.form-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-field-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field-item label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #d1d1e2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-field-item input,
+.form-field-item select,
+.form-field-item textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0b0b12;
+  border: 1px solid #262638;
+  border-radius: 12px;
+  padding: 13px 15px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.form-field-item input:focus,
+.form-field-item select:focus,
+.form-field-item textarea:focus {
+  border-color: #d43cff;
+  box-shadow: 0 0 0 3px rgba(212, 60, 255, 0.16);
+}
+
+.lang-checkboxes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lang-toggle-pill {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #161624;
+  border: 1px solid #28283c;
+  color: #a4a4b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-toggle-pill.active {
+  background: rgba(239, 33, 143, 0.15);
+  border-color: #ef218f;
+  color: #ff68b5;
+}
+
+.wizard-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.submit-app-btn {
+  padding: 12px 28px;
+  font-size: 14px;
+}
+
+/* Success View */
+.creator-success-view {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.creator-success-view h2 {
+  font-size: 26px;
+  color: #fff;
+  margin: 0 0 10px;
+}
+
+.creator-success-view p {
+  color: #a4a4b8;
+  font-size: 15px;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.verification-steps-box {
+  background: #0d0d16;
+  border: 1px solid #232335;
+  border-radius: 18px;
+  padding: 26px 28px;
+  text-align: left;
+  margin: 28px auto;
+  max-width: 620px;
+}
+
+.verification-steps-box h4 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.verification-steps-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.verification-steps-box li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  color: #9d9db0;
+  line-height: 1.55;
+}
+
+.verification-steps-box li span strong {
+  color: #e2e8f0;
+}
+
+@media (max-width: 768px) {
+  .creator-hero-banner {
+    padding: 35px 20px;
+  }
+
+  .creator-form-card {
+    padding: 28px 18px;
+  }
+
+  .form-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-wizard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
